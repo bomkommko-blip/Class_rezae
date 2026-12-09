@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#234b67"><meta name="description" content="کلاس مجازی ندا؛ ورود به کلاس صوتی و تخته مشترک">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>کلاس مجازی ندا</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#173042;background:#f3f7fa}*{box-sizing:border-box}body{margin:0;padding:22px 14px 40px}.wrap{max-width:560px;margin:auto}.head{background:linear-gradient(135deg,#234b67,#397d8d);color:white;padding:25px 20px;border-radius:22px;text-align:center;box-shadow:0 8px 24px #17304222}.head h1{font-size:25px;margin:0 0 8px}.head p{margin:0;opacity:.9;font-size:14px}.card{background:white;border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 4px 18px #17304212}.label{display:block;font-weight:bold;margin:0 0 9px}.input{width:100%;padding:14px;border:1px solid #cbd8e0;border-radius:12px;font-size:17px;text-align:center;direction:ltr}.actions{display:grid;gap:11px;margin-top:15px}.btn{border:0;border-radius:13px;padding:15px 12px;font-size:16px;font-weight:bold;cursor:pointer;text-decoration:none;text-align:center;display:block}.primary{background:#234b67;color:white}.secondary{background:#e5f1f3;color:#174e5c}.small{font-size:12px;line-height:1.9;color:#526875;margin:12px 0 0}.notice{background:#fff7e7;border:1px solid #f1d8a6;border-radius:13px;padding:13px;font-size:12px;line-height:1.9;margin-top:16px}.foot{text-align:center;color:#71838d;font-size:11px;margin:18px 0}
+</style>
+</head>
+<body><main class="wrap">
+<header class="head"><h1>کلاس مجازی ندا</h1><p>کلاس صوتی و تخته‌سفید مشترک</p></header>
+<section class="card">
+<label class="label" for="room">کد کلاس را وارد کنید</label>
+<input class="input" id="room" maxlength="32" autocomplete="off" placeholder="مثلاً ریاضی۷A" value="NedaClass1">
+<div class="actions">
+<button class="btn primary" id="audio">🎙 ورود به کلاس صوتی</button>
+<button class="btn secondary" id="board">✏️ باز کردن تخته مشترک</button>
+<button class="btn secondary" id="copy">🔗 کپی لینک دعوت دانش‌آموزان</button>
+</div>
+<p class="small">همه دانش‌آموزان باید دقیقاً از یک کد کلاس استفاده کنند. لینک دعوت را برایشان بفرستید.</p>
+</section>
+<div class="notice"><b>توجه:</b> این نسخه اولیه از سرویس‌های آنلاین Jitsi برای صدا و WBO برای تخته استفاده می‌کند. دوربین در تنظیمات اتاق صوتی غیرفعال/خاموش شروع می‌شود. مدیریت میکروفون دیگران به دسترسی مدیر در Jitsi بستگی دارد و در این نسخه تضمین نشده است. برای کلاس واقعی ابتدا با چند گوشی آزمایش کنید و اطلاعات شخصی دانش‌آموزان را در کد یا تخته ننویسید.</div>
+<p class="foot">نسخه آزمایشی کلاس مجازی ندا</p>
+</main>
+<script>
+const field=document.getElementById('room');
+function code(){let v=field.value.trim().replace(/[^\p{L}\p{N}_-]/gu,'');if(!v){alert('لطفاً کد کلاس را وارد کنید.');field.focus();return null;}return v;}
+function links(){const c=code();if(!c)return null;const slug='Neda-'+c;return {audio:'https://meet.jit.si/'+encodeURIComponent(slug)+'#config.startWithVideoMuted=true&config.startAudioOnly=true&config.prejoinPageEnabled=false',board:'https://wbo.ophir.dev/boards/'+encodeURIComponent(slug),invite:location.href.split('#')[0]+'?room='+encodeURIComponent(c)};}
+const params=new URLSearchParams(location.search);if(params.get('room'))field.value=params.get('room');
+document.getElementById('audio').onclick=()=>{const l=links();if(l)window.open(l.audio,'_blank','noopener');};
+document.getElementById('board').onclick=()=>{const l=links();if(l)window.open(l.board,'_blank','noopener');};
+document.getElementById('copy').onclick=async()=>{const l=links();if(!l)return;try{await navigator.clipboard.writeText(l.invite);alert('لینک دعوت کپی شد. برای دانش‌آموزان بفرستید.');}catch(e){prompt('این لینک را کپی کنید:',l.invite);}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script></body></html>
