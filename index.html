@@ -2,35 +2,50 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#234b67"><meta name="description" content="کلاس مجازی ندا؛ ورود به کلاس صوتی و تخته مشترک">
+<meta name="theme-color" content="#234b67"><meta name="description" content="کلاس مجازی ندا با صدای زنده و تخته مشترک">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>کلاس مجازی ندا</title>
 <style>
-:root{font-family:Tahoma,Arial,sans-serif;color:#173042;background:#f3f7fa}*{box-sizing:border-box}body{margin:0;padding:22px 14px 40px}.wrap{max-width:560px;margin:auto}.head{background:linear-gradient(135deg,#234b67,#397d8d);color:white;padding:25px 20px;border-radius:22px;text-align:center;box-shadow:0 8px 24px #17304222}.head h1{font-size:25px;margin:0 0 8px}.head p{margin:0;opacity:.9;font-size:14px}.card{background:white;border-radius:18px;padding:20px;margin-top:16px;box-shadow:0 4px 18px #17304212}.label{display:block;font-weight:bold;margin:0 0 9px}.input{width:100%;padding:14px;border:1px solid #cbd8e0;border-radius:12px;font-size:17px;text-align:center;direction:ltr}.actions{display:grid;gap:11px;margin-top:15px}.btn{border:0;border-radius:13px;padding:15px 12px;font-size:16px;font-weight:bold;cursor:pointer;text-decoration:none;text-align:center;display:block}.primary{background:#234b67;color:white}.secondary{background:#e5f1f3;color:#174e5c}.small{font-size:12px;line-height:1.9;color:#526875;margin:12px 0 0}.notice{background:#fff7e7;border:1px solid #f1d8a6;border-radius:13px;padding:13px;font-size:12px;line-height:1.9;margin-top:16px}.foot{text-align:center;color:#71838d;font-size:11px;margin:18px 0}
+:root{font-family:Tahoma,Arial,sans-serif;color:#173042;background:#f3f7fa}*{box-sizing:border-box}body{margin:0;padding:12px 10px 28px}.wrap{max-width:900px;margin:auto}.head{background:linear-gradient(135deg,#234b67,#397d8d);color:white;padding:18px 14px;border-radius:18px;text-align:center}.head h1{font-size:23px;margin:0 0 7px}.head p{margin:0;font-size:13px}.card{background:white;border-radius:16px;padding:14px;margin-top:12px;box-shadow:0 3px 14px #17304212}.label{display:block;font-weight:bold;margin:0 0 8px}.input{width:100%;padding:12px;border:1px solid #cbd8e0;border-radius:10px;font-size:16px;text-align:center;direction:ltr}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.btn{border:0;border-radius:11px;padding:12px 14px;font-size:14px;font-weight:bold;cursor:pointer}.primary{background:#234b67;color:white}.secondary{background:#e5f1f3;color:#174e5c}.status{font-size:12px;color:#526875;line-height:1.8;margin:9px 0 0}.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}.panel{background:#fff;border-radius:16px;padding:10px;box-shadow:0 3px 14px #17304212;min-width:0}.panel h2{font-size:16px;margin:2px 4px 9px}.audioBox{height:310px;min-height:280px;background:#101d2a;border-radius:12px;overflow:hidden}.boardBox{height:520px;background:#fff;border:1px solid #d8e1e7;border-radius:12px;overflow:hidden}.audioBox iframe,.boardBox iframe{width:100%;height:100%;border:0}.hint{background:#fff7e7;border:1px solid #f1d8a6;border-radius:12px;padding:11px;font-size:12px;line-height:1.9;margin-top:12px}.foot{text-align:center;color:#71838d;font-size:11px;margin:14px 0}@media(min-width:720px){.grid{grid-template-columns: minmax(280px,.8fr) minmax(380px,1.2fr)}.audioBox{height:520px}.boardBox{height:520px}}
 </style>
 </head>
 <body><main class="wrap">
-<header class="head"><h1>کلاس مجازی ندا</h1><p>کلاس صوتی و تخته‌سفید مشترک</p></header>
+<header class="head"><h1>کلاس مجازی ندا</h1><p>صدای زنده و تخته مشترک در یک صفحه</p></header>
 <section class="card">
-<label class="label" for="room">کد کلاس را وارد کنید</label>
-<input class="input" id="room" maxlength="32" autocomplete="off" placeholder="مثلاً ریاضی۷A" value="NedaClass1">
-<div class="actions">
-<button class="btn primary" id="audio">🎙 ورود به کلاس صوتی</button>
-<button class="btn secondary" id="board">✏️ باز کردن تخته مشترک</button>
-<button class="btn secondary" id="copy">🔗 کپی لینک دعوت دانش‌آموزان</button>
-</div>
-<p class="small">همه دانش‌آموزان باید دقیقاً از یک کد کلاس استفاده کنند. لینک دعوت را برایشان بفرستید.</p>
+<label class="label" for="room">کد کلاس</label><input class="input" id="room" maxlength="40" value="NedaClass1" autocomplete="off">
+<div class="actions"><button class="btn primary" id="join">🎙 ورود به کلاس و روشن‌کردن صدا</button><button class="btn secondary" id="mute" disabled>🔇 قطع میکروفون من</button><button class="btn secondary" id="copy">🔗 کپی لینک دعوت</button></div>
+<p class="status" id="status">برای شروع، روی «ورود به کلاس» بزنید و اجازه استفاده از میکروفون را بدهید. دوربین به‌صورت پیش‌فرض خاموش است.</p>
 </section>
-<div class="notice"><b>توجه:</b> این نسخه اولیه از سرویس‌های آنلاین Jitsi برای صدا و WBO برای تخته استفاده می‌کند. دوربین در تنظیمات اتاق صوتی غیرفعال/خاموش شروع می‌شود. مدیریت میکروفون دیگران به دسترسی مدیر در Jitsi بستگی دارد و در این نسخه تضمین نشده است. برای کلاس واقعی ابتدا با چند گوشی آزمایش کنید و اطلاعات شخصی دانش‌آموزان را در کد یا تخته ننویسید.</div>
+<div class="grid">
+<section class="panel"><h2>🎙 صدای زنده کلاس</h2><div class="audioBox" id="audioArea"><div style="color:white;text-align:center;padding:45px 18px;font-size:14px;line-height:2">پس از ورود به کلاس، پنل صوتی اینجا باز می‌شود.</div></div></section>
+<section class="panel"><h2>✏️ تخته وایت‌برد مشترک</h2><div class="boardBox"><iframe id="board" title="تخته مشترک" allow="clipboard-read; clipboard-write" loading="lazy"></iframe></div></section>
+</div>
+<div class="hint"><b>نکته مهم:</b> این نسخه آزمایشی است. صدای زنده با Jitsi و تخته با WBO تأمین می‌شود و هر دو در همین صفحه نمایش داده می‌شوند. برای کلاس ۳۰ نفره باید با چند گوشی و شبکه‌های مختلف آزمایش شود. اگر مرورگر اجازه میکروفون نداد، مجوز میکروفون سایت را از تنظیمات مرورگر فعال کنید.</div>
 <p class="foot">نسخه آزمایشی کلاس مجازی ندا</p>
 </main>
+<script src="https://meet.jit.si/external_api.js"></script>
 <script>
-const field=document.getElementById('room');
-function code(){let v=field.value.trim().replace(/[^\p{L}\p{N}_-]/gu,'');if(!v){alert('لطفاً کد کلاس را وارد کنید.');field.focus();return null;}return v;}
-function links(){const c=code();if(!c)return null;const slug='Neda-'+c;return {audio:'https://meet.jit.si/'+encodeURIComponent(slug)+'#config.startWithVideoMuted=true&config.startAudioOnly=true&config.prejoinPageEnabled=false',board:'https://wbo.ophir.dev/boards/'+encodeURIComponent(slug),invite:location.href.split('#')[0]+'?room='+encodeURIComponent(c)};}
+const field=document.getElementById('room');const statusEl=document.getElementById('status');const joinBtn=document.getElementById('join');const muteBtn=document.getElementById('mute');let api=null;let muted=false;
 const params=new URLSearchParams(location.search);if(params.get('room'))field.value=params.get('room');
-document.getElementById('audio').onclick=()=>{const l=links();if(l)window.open(l.audio,'_blank','noopener');};
-document.getElementById('board').onclick=()=>{const l=links();if(l)window.open(l.board,'_blank','noopener');};
-document.getElementById('copy').onclick=async()=>{const l=links();if(!l)return;try{await navigator.clipboard.writeText(l.invite);alert('لینک دعوت کپی شد. برای دانش‌آموزان بفرستید.');}catch(e){prompt('این لینک را کپی کنید:',l.invite);}};
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+function getCode(){const v=field.value.trim().replace(/[^\p{L}\p{N}_-]/gu,'');if(!v){alert('کد کلاس را وارد کنید.');return null;}return v;}
+function roomSlug(){return 'Neda-'+getCode();}
+function setStatus(t){statusEl.textContent=t;}
+function setBoard(){const slug=roomSlug();if(!slug)return;document.getElementById('board').src='https://wbo.ophir.dev/boards/'+encodeURIComponent(slug);}
+setBoard();field.addEventListener('change',()=>{if(!api)setBoard();});
+joinBtn.addEventListener('click',()=>{
+ const slug=roomSlug();if(!slug)return;
+ if(typeof JitsiMeetExternalAPI==='undefined'){setStatus('سرویس صوتی بارگذاری نشد. اینترنت را بررسی و صفحه را دوباره باز کنید.');return;}
+ if(api){setStatus('شما وارد کلاس صوتی شده‌اید.');return;}
+ joinBtn.disabled=true;setStatus('در حال اتصال به اتاق صوتی… اگر اجازه میکروفون خواست، Allow را بزنید.');
+ try{
+  api=new JitsiMeetExternalAPI('meet.jit.si',{roomName:slug,parentNode:document.getElementById('audioArea'),width:'100%',height:'100%',configOverwrite:{startWithAudioMuted:false,startWithVideoMuted:true,enableWelcomePage:false,prejoinPageEnabled:false,disableDeepLinking:true,videoQuality:{preferredCodec:'VP8'}},interfaceConfigOverwrite:{TOOLBAR_BUTTONS:['microphone','hangup','settings'],MOBILE_APP_PROMO:false,SHOW_JITSI_WATERMARK:false}});
+  api.addListener('videoConferenceJoined',()=>{setStatus('به کلاس صوتی وصل شدید. میکروفون شما روشن است؛ برای صحبت از دکمه میکروفون داخل پنل استفاده کنید.');muteBtn.disabled=false;joinBtn.textContent='✅ متصل به کلاس';});
+  api.addListener('audioMuteStatusChanged',e=>{muted=e.muted;muteBtn.textContent=muted?'🎙 روشن‌کردن میکروفون من':'🔇 قطع میکروفون من';});
+  api.addListener('readyToClose',()=>{api=null;joinBtn.disabled=false;joinBtn.textContent='🎙 ورود به کلاس و روشن‌کردن صدا';muteBtn.disabled=true;setStatus('اتصال صوتی بسته شد.');});
+  api.addListener('errorOccurred',()=>setStatus('در اتصال صوتی خطا رخ داد. مجوز میکروفون و اینترنت را بررسی کنید.'));
+ }catch(e){api=null;joinBtn.disabled=false;setStatus('اتصال برقرار نشد. مرورگر را به‌روز کنید و دوباره امتحان کنید.');}
+});
+muteBtn.addEventListener('click',()=>{if(api)api.executeCommand('toggleAudio');});
+document.getElementById('copy').addEventListener('click',async()=>{const c=getCode();if(!c)return;const url=location.origin+location.pathname+'?room='+encodeURIComponent(c);try{await navigator.clipboard.writeText(url);alert('لینک دعوت کپی شد. برای دانش‌آموزان بفرستید.');}catch(e){prompt('این لینک را کپی کنید:',url);}});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
