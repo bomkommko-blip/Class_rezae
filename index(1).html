@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b57">
+<meta name="description" content="کلاس صوتی ندا با تخته وایت‌برد مشترک">
+<link rel="manifest" href="manifest.webmanifest">
+<title>کلاس ندا</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#172b3a;background:#eef2f5;--navy:#173b57;--teal:#187b83;--line:#dbe3e9}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}button,input{font:inherit}button{cursor:pointer}
+.app{height:100dvh;display:flex;flex-direction:column;background:#eef2f5}
+.topbar{height:54px;min-height:54px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:9px;padding:0 12px;box-shadow:0 2px 9px #102d4430;z-index:5}
+.brand{font-size:15px;font-weight:700;white-space:nowrap}.room-label{font-size:11px;color:#d6e5ed;background:#ffffff16;border:1px solid #ffffff24;border-radius:20px;padding:5px 9px;white-space:nowrap}
+.top-spacer{flex:1}.online{font-size:11px;color:#d8f5e9;white-space:nowrap}.people-btn{border:1px solid #ffffff55;background:#ffffff14;color:#fff;border-radius:20px;padding:7px 10px;font-size:12px}
+.board-wrap{position:relative;flex:1;min-height:0;background:#fff}.board{width:100%;height:100%;border:0;display:block;background:#fff}
+.float-tools{position:absolute;right:10px;bottom:12px;display:flex;align-items:center;gap:8px;z-index:4;pointer-events:none}.float-tools>*{pointer-events:auto}
+.mic-btn{width:54px;height:54px;border:0;border-radius:50%;background:var(--teal);color:#fff;font-size:22px;box-shadow:0 4px 16px #102b3b55;display:grid;place-items:center}.mic-btn.muted{background:#5d6871}.mic-btn:disabled{opacity:.55}
+.join-btn{border:0;border-radius:24px;background:var(--navy);color:#fff;padding:12px 15px;font-size:12px;font-weight:700;box-shadow:0 4px 16px #102b3b35}.join-btn:disabled{opacity:.6}
+.status{position:absolute;left:10px;bottom:17px;z-index:3;max-width:min(55%,270px);background:#142b3bdd;color:#fff;border-radius:18px;padding:7px 10px;font-size:10px;line-height:1.6;pointer-events:none}
+.roster{position:absolute;top:9px;left:9px;width:min(260px,78vw);max-height:55%;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 8px 28px #142b3b30;z-index:8;padding:10px;display:none}.roster.open{display:block}.roster-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--line)}.roster-list{padding-top:6px}.person{font-size:12px;padding:8px 4px;border-bottom:1px solid #edf1f4;display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:#20a36b}.empty{font-size:11px;color:#697b87;line-height:1.8;padding:8px 2px}
+.settings{position:absolute;inset:0;background:#10233388;display:none;align-items:center;justify-content:center;padding:18px;z-index:12}.settings.open{display:flex}.dialog{width:min(360px,100%);background:#fff;border-radius:18px;padding:18px;box-shadow:0 12px 45px #0004}.dialog h2{font-size:17px;margin:0 0 14px}.dialog label{display:block;font-size:12px;margin-bottom:7px}.dialog input{width:100%;border:1px solid #cbd6dd;border-radius:10px;padding:12px;direction:ltr;text-align:center;font-size:16px}.dialog-actions{display:flex;gap:8px;margin-top:12px}.dialog-actions button{flex:1;border:0;border-radius:10px;padding:11px;font-size:12px}.save{background:var(--navy);color:#fff}.cancel{background:#edf1f4;color:#263d4d}
+.audio-engine{position:fixed;right:0;bottom:0;width:2px;height:2px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
+@media(min-width:700px){.topbar{height:60px;min-height:60px;padding:0 18px}.brand{font-size:17px}.float-tools{right:18px;bottom:18px}.status{left:18px;bottom:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <div class="brand">کلاس مجازی ندا</div>
+  <div class="room-label" id="roomLabel">کلاس NedaClass1</div>
+  <div class="top-spacer"></div>
+  <div class="online" id="connection">● آماده</div>
+  <button class="people-btn" id="peopleBtn">👥 <span id="count">۰</span> نفر</button>
+  <button class="people-btn" id="settingsBtn" aria-label="تنظیمات کلاس">⚙</button>
+ </header>
+ <main class="board-wrap">
+  <iframe class="board" id="board" title="تخته وایت‌برد مشترک" allow="clipboard-read; clipboard-write" loading="eager"></iframe>
+  <div class="float-tools">
+   <button class="join-btn" id="joinBtn">ورود به صدای کلاس</button>
+   <button class="mic-btn" id="micBtn" title="میکروفون" aria-label="میکروفون" disabled>🎙</button>
+  </div>
+  <div class="status" id="status">برای ورود به گفت‌وگوی صوتی، دکمه «ورود به صدای کلاس» را بزنید.</div>
+  <aside class="roster" id="roster"><div class="roster-head"><span>افراد حاضر در کلاس</span><button id="closeRoster" style="border:0;background:none;font-size:18px">×</button></div><div class="roster-list" id="rosterList"><div class="empty">پس از اتصال صوتی، افراد حاضر اینجا نمایش داده می‌شوند.</div></div></aside>
+ </main>
+</div>
+<div class="audio-engine" id="audioEngine" aria-hidden="true"></div>
+<div class="settings" id="settings">
+ <section class="dialog"><h2>تنظیمات کلاس</h2><label for="roomCode">کد کلاس (برای همه دانش‌آموزان یکسان باشد)</label><input id="roomCode" maxlength="40" value="NedaClass1"><div class="dialog-actions"><button class="cancel" id="cancelSettings">انصراف</button><button class="save" id="saveSettings">ذخیره و بارگذاری تخته</button></div><p style="font-size:10px;color:#697b87;line-height:1.8;margin:12px 0 0">لینک دعوت را بعد از ذخیره با دانش‌آموزان به اشتراک بگذارید.</p></section>
+</div>
+<script src="https://meet.jit.si/external_api.js"></script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id);
+ const params=new URLSearchParams(location.search);
+ let room=(params.get('room')||'NedaClass1').replace(/[^\p{L}\p{N}_-]/gu,'').slice(0,40)||'NedaClass1';
+ let api=null,muted=false,joined=false,participants=[];
+ $('roomCode').value=room;$('roomLabel').textContent='کلاس '+room;
+ const slug=()=> 'Neda-'+room;
+ const setStatus=t=>$('status').textContent=t;
+ const toFa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+ function loadBoard(){ $('board').src='https://wbo.ophir.dev/boards/'+encodeURIComponent(slug()); }
+ function renderPeople(){ $('count').textContent=toFa(participants.length);$('rosterList').innerHTML=''; if(!participants.length){$('rosterList').innerHTML='<div class="empty">هنوز کسی به بخش صوتی وصل نشده است.</div>';return;} participants.forEach(p=>{const d=document.createElement('div');d.className='person';const dot=document.createElement('span');dot.className='dot';const name=document.createElement('span');name.textContent=p.name||'کاربر کلاس';d.append(dot,name);$('rosterList').append(d);}); }
+ loadBoard();
+ $('settingsBtn').onclick=()=>{$('settings').classList.add('open');};
+ $('cancelSettings').onclick=()=>{$('settings').classList.remove('open');};
+ $('saveSettings').onclick=()=>{const v=$('roomCode').value.trim().replace(/[^\p{L}\p{N}_-]/gu,'');if(!v){alert('یک کد کلاس وارد کنید.');return;}if(api){alert('برای تغییر کد کلاس، ابتدا از کلاس صوتی خارج شوید.');return;}room=v;$('roomLabel').textContent='کلاس '+room;history.replaceState({},'',location.pathname+'?room='+encodeURIComponent(room));loadBoard();$('settings').classList.remove('open');};
+ $('peopleBtn').onclick=()=>{$('roster').classList.toggle('open');};$('closeRoster').onclick=()=>{$('roster').classList.remove('open');};
+ $('joinBtn').onclick=()=>{
+  if(joined)return;
+  if(typeof JitsiMeetExternalAPI==='undefined'){setStatus('سرویس صوتی بارگذاری نشد؛ اینترنت را بررسی و صفحه را دوباره باز کنید.');return;}
+  $('joinBtn').disabled=true;setStatus('در حال اتصال به صدای کلاس… اجازه استفاده از میکروفون را بدهید.');$('connection').textContent='● در حال اتصال';
+  try{
+   api=new JitsiMeetExternalAPI('meet.jit.si',{roomName:slug(),parentNode:$('audioEngine'),width:2,height:2,configOverwrite:{startWithAudioMuted:false,startWithVideoMuted:true,startAudioOnly:true,enableWelcomePage:false,prejoinPageEnabled:false,disableDeepLinking:true,disableInviteFunctions:true,disableModeratorIndicator:true,enableNoisyMicDetection:false,toolbarButtons:[],notifications:[]},interfaceConfigOverwrite:{TOOLBAR_BUTTONS:[],MOBILE_APP_PROMO:false,SHOW_JITSI_WATERMARK:false,SHOW_BRAND_WATERMARK:false,SHOW_POWERED_BY:false,DISABLE_JOIN_LEAVE_NOTIFICATIONS:true}});
+   api.addListener('videoConferenceJoined',e=>{joined=true;muted=false;$('connection').textContent='● متصل';$('joinBtn').textContent='متصل به کلاس';$('joinBtn').disabled=true;$('micBtn').disabled=false;$('micBtn').classList.remove('muted');$('micBtn').textContent='🎙';setStatus('وصل شدید؛ برای خاموش یا روشن کردن میکروفون، دکمه گرد را بزنید.');try{participants=api.getParticipantsInfo().map(p=>({id:p.participantId,name:p.displayName||'کاربر کلاس'}));}catch(_){participants=[];}renderPeople();});
+   api.addListener('participantJoined',p=>{participants=participants.filter(x=>x.id!==p.id);participants.push({id:p.id,name:p.displayName||'دانش‌آموز'});renderPeople();});
+   api.addListener('participantLeft',p=>{participants=participants.filter(x=>x.id!==p.id);renderPeople();});
+   api.addListener('displayNameChange',p=>{const x=participants.find(x=>x.id===p.id);if(x)x.name=p.displayName;renderPeople();});
+   api.addListener('audioMuteStatusChanged',e=>{muted=e.muted;$('micBtn').classList.toggle('muted',muted);$('micBtn').textContent=muted?'🔇':'🎙';setStatus(muted?'میکروفون شما خاموش است.':'میکروفون شما روشن است.');});
+   api.addListener('readyToClose',()=>{joined=false;api=null;participants=[];renderPeople();$('connection').textContent='● قطع';$('joinBtn').disabled=false;$('joinBtn').textContent='ورود به صدای کلاس';$('micBtn').disabled=true;$('micBtn').textContent='🎙';setStatus('ارتباط صوتی بسته شد.');});
+   api.addListener('errorOccurred',()=>{setStatus('در ارتباط صوتی خطا رخ داد. مجوز میکروفون و اینترنت را بررسی کنید.');$('connection').textContent='● خطا';});
+  }catch(e){api=null;$('joinBtn').disabled=false;$('connection').textContent='● آماده';setStatus('اتصال برقرار نشد. مرورگر را به‌روز کنید و دوباره تلاش کنید.');}
+ };
+ $('micBtn').onclick=()=>{if(api&&joined)api.executeCommand('toggleAudio');};
+ window.addEventListener('beforeunload',()=>{try{if(api)api.dispose();}catch(_){}});
+})();
+</script>
+</body>
+</html>
